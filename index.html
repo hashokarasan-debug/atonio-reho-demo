@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antonio Reho — Maler & Gipser | Au, St. Gallen</title>
+  <meta name="description" content="Ihr Partner für Malerarbeiten, Gipserarbeiten und Fassadenrenovationen in der Region Au / Rheintal / St. Gallen.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0f2b5b;
+      --blue: #1a56db;
+      --blue-light: #3b7cf4;
+      --cream: #f8f7f4;
+      --text: #1a1a1a;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --white: #ffffff;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--white); }
+    a { text-decoration: none; color: inherit; }
+
+    /* TOPBAR */
+    .topbar { background: var(--navy); color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 8px 48px; font-size: 13px; }
+    .topbar-left { display: flex; gap: 24px; }
+    .topbar-left a { color: rgba(255,255,255,0.75); font-size: 12px; display: flex; align-items: center; gap: 6px; transition: color .15s; }
+    .topbar-left a:hover { color: #fff; }
+    .topbar-socials { display: flex; gap: 8px; }
+    .social-dot { width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: #fff; cursor: pointer; transition: background .2s; }
+    .social-dot:hover { background: var(--blue-light); }
+
+    /* NAVBAR */
+    .navbar { background: #fff; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; padding: 16px 48px; position: sticky; top: 0; z-index: 100; box-shadow: 0 1px 8px rgba(0,0,0,0.04); }
+    .logo { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; color: var(--navy); }
+    .logo span { color: var(--blue); }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a { font-size: 13px; font-weight: 500; padding: 8px 14px; border-radius: 6px; color: var(--text-muted); transition: all .15s; }
+    .nav-links a:hover { background: var(--cream); color: var(--text); }
+    .nav-links a.active { color: var(--blue); background: #eff6ff; }
+    .nav-cta { background: var(--blue); color: #fff; font-size: 13px; font-weight: 500; padding: 10px 22px; border-radius: 8px; border: none; cursor: pointer; transition: background .15s; font-family: 'Inter', sans-serif; }
+    .nav-cta:hover { background: #1648c4; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { width: 22px; height: 2px; background: var(--navy); border-radius: 2px; transition: all .2s; }
+    .mobile-menu { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #fff; z-index: 200; flex-direction: column; padding: 32px 24px; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu-close { align-self: flex-end; font-size: 24px; cursor: pointer; color: var(--text-muted); line-height: 1; margin-bottom: 32px; }
+    .mobile-menu a { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 700; color: var(--navy); padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .mobile-menu a:last-of-type { border-bottom: none; }
+    .mobile-cta { margin-top: 32px; background: var(--blue); color: #fff; font-size: 16px; font-weight: 500; padding: 16px; border-radius: 8px; text-align: center; }
+
+    /* HERO */
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, #1a3a6e 100%); color: #fff; padding: 80px 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; min-height: 500px; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; right: -100px; top: -100px; width: 500px; height: 500px; border-radius: 50%; background: rgba(255,255,255,0.025); pointer-events: none; }
+    .hero-label { font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 16px; }
+    .hero-h1 { font-family: 'Syne', sans-serif; font-size: 50px; font-weight: 700; line-height: 1.1; margin-bottom: 20px; }
+    .hero-h1 em { font-style: normal; color: #60a5fa; }
+    .hero-lead { font-size: 16px; font-weight: 300; line-height: 1.75; color: rgba(255,255,255,0.72); margin-bottom: 32px; max-width: 440px; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-primary { background: var(--blue); color: #fff; padding: 14px 28px; border-radius: 8px; font-size: 14px; font-weight: 500; border: none; cursor: pointer; transition: all .15s; font-family: 'Inter', sans-serif; }
+    .btn-primary:hover { background: #1648c4; transform: translateY(-1px); }
+    .btn-outline { background: transparent; color: #fff; padding: 14px 28px; border-radius: 8px; font-size: 14px; font-weight: 500; border: 2px solid rgba(255,255,255,0.28); cursor: pointer; transition: all .15s; font-family: 'Inter', sans-serif; }
+    .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.07); }
+    .hero-stats { display: flex; gap: 0; margin-top: 44px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 36px; }
+    .hero-stat { flex: 1; text-align: center; border-right: 1px solid rgba(255,255,255,0.08); }
+    .hero-stat:last-child { border-right: none; }
+    .hero-stat-num { font-family: 'Syne', sans-serif; font-size: 30px; font-weight: 700; color: #60a5fa; margin-bottom: 4px; }
+    .hero-stat-label { font-size: 12px; color: rgba(255,255,255,0.45); font-weight: 300; }
+    .hero-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 28px; }
+    .hero-card-title { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 600; margin-bottom: 20px; }
+    .hero-card-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .hero-card-row:last-child { border-bottom: none; }
+    .hero-card-icon { width: 36px; height: 36px; border-radius: 8px; background: rgba(26,86,219,0.35); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .hero-card-text { font-size: 14px; color: rgba(255,255,255,0.82); font-weight: 300; }
+    .emergency-badge { margin-top: 14px; background: #1a56db; border-radius: 10px; padding: 12px 18px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 500; }
+    .pulse { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: pulse 1.5s infinite; flex-shrink: 0; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+    /* SECTION */
+    .section { padding: 80px 48px; }
+    .section-alt { background: var(--cream); }
+    .section-header { text-align: center; margin-bottom: 52px; }
+    .section-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); margin-bottom: 10px; }
+    .section-title { font-family: 'Syne', sans-serif; font-size: 36px; font-weight: 700; color: var(--navy); margin-bottom: 14px; }
+    .section-sub { font-size: 16px; font-weight: 300; color: var(--text-muted); max-width: 520px; margin: 0 auto; line-height: 1.7; }
+
+    /* SERVICES */
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1100px; margin: 0 auto; }
+    .service-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 28px; transition: all .2s; }
+    .service-card:hover { border-color: #bfdbfe; box-shadow: 0 4px 24px rgba(26,86,219,0.08); transform: translateY(-2px); }
+    .service-icon { width: 48px; height: 48px; border-radius: 10px; background: #eff6ff; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+    .service-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 600; color: var(--navy); margin-bottom: 10px; }
+    .service-text { font-size: 14px; font-weight: 300; color: var(--text-muted); line-height: 1.7; }
+
+    /* WHY */
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; max-width: 1100px; margin: 0 auto; }
+    .why-subtitle { font-size: 16px; font-weight: 300; line-height: 1.8; color: var(--text-muted); margin-bottom: 32px; }
+    .why-list { display: flex; flex-direction: column; gap: 18px; }
+    .why-item { display: flex; gap: 14px; align-items: flex-start; }
+    .why-check { width: 24px; height: 24px; border-radius: 6px; background: var(--blue); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+    .why-item-title { font-size: 15px; font-weight: 500; color: var(--navy); margin-bottom: 3px; }
+    .why-item-text { font-size: 13px; font-weight: 300; color: var(--text-muted); line-height: 1.65; }
+    .why-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .why-metric { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 28px; text-align: center; }
+    .why-metric.accent { background: var(--navy); border-color: var(--navy); }
+    .why-metric-num { font-family: 'Syne', sans-serif; font-size: 38px; font-weight: 700; color: var(--blue); margin-bottom: 6px; }
+    .why-metric.accent .why-metric-num { color: #60a5fa; }
+    .why-metric-label { font-size: 13px; font-weight: 300; color: var(--text-muted); }
+    .why-metric.accent .why-metric-label { color: rgba(255,255,255,0.45); }
+
+    /* BOOKING */
+    .booking-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; max-width: 1100px; margin: 0 auto; align-items: start; }
+    .booking-info-title { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 700; color: var(--navy); margin-bottom: 12px; }
+    .booking-info-text { font-size: 15px; font-weight: 300; color: var(--text-muted); line-height: 1.75; margin-bottom: 28px; }
+    .contact-row { display: flex; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .contact-row:last-child { border-bottom: none; }
+    .contact-icon { width: 40px; height: 40px; border-radius: 8px; background: #eff6ff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .contact-label { font-size: 12px; color: var(--text-muted); font-weight: 300; }
+    .contact-value { font-size: 14px; font-weight: 500; color: var(--navy); }
+    .form-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 36px; box-shadow: 0 2px 20px rgba(0,0,0,0.04); }
+    .form-title { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 600; color: var(--navy); margin-bottom: 24px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .form-group { margin-bottom: 14px; }
+    .form-label { font-size: 13px; font-weight: 400; color: var(--text); margin-bottom: 6px; display: block; }
+    .form-input, .form-select, .form-textarea { width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; font-size: 14px; font-family: 'Inter', sans-serif; color: var(--text); background: #fff; outline: none; transition: border-color .15s; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(26,86,219,0.07); }
+    .form-textarea { resize: vertical; min-height: 100px; }
+    .form-submit { width: 100%; background: var(--blue); color: #fff; border: none; border-radius: 8px; padding: 14px; font-size: 14px; font-weight: 500; font-family: 'Inter', sans-serif; cursor: pointer; transition: background .15s; margin-top: 4px; }
+    .form-submit:hover { background: #1648c4; }
+
+    /* TESTIMONIALS */
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1100px; margin: 0 auto; }
+    .testi-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
+    .testi-stars { margin-bottom: 16px; }
+    .testi-text { font-size: 14px; font-weight: 300; color: var(--text-muted); line-height: 1.75; margin-bottom: 20px; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar { width: 40px; height: 40px; border-radius: 50%; background: #eff6ff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: var(--blue); flex-shrink: 0; }
+    .testi-name { font-size: 14px; font-weight: 500; color: var(--navy); }
+    .testi-role { font-size: 12px; font-weight: 300; color: var(--text-muted); }
+
+    /* FOOTER */
+    .footer { background: var(--navy); color: #fff; padding: 64px 48px 28px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 48px; margin-bottom: 48px; }
+    .footer-logo { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; margin-bottom: 14px; }
+    .footer-logo span { color: #60a5fa; }
+    .footer-desc { font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.45); line-height: 1.7; margin-bottom: 20px; }
+    .footer-h { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 18px; color: rgba(255,255,255,0.5); }
+    .footer-link { font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.55); display: block; padding: 5px 0; transition: color .15s; }
+    .footer-link:hover { color: #fff; }
+    .footer-contact-row { font-size: 13px; font-weight: 300; color: rgba(255,255,255,0.5); margin-bottom: 10px; display: flex; gap: 10px; align-items: flex-start; }
+    .footer-subscribe { display: flex; gap: 8px; margin-top: 10px; }
+    .footer-sub-input { flex: 1; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; padding: 10px 14px; color: #fff; font-size: 13px; font-family: 'Inter', sans-serif; outline: none; }
+    .footer-sub-input::placeholder { color: rgba(255,255,255,0.3); }
+    .footer-sub-input:focus { border-color: rgba(255,255,255,0.3); }
+    .footer-sub-btn { background: var(--blue); border: none; border-radius: 8px; padding: 10px 16px; color: #fff; font-size: 13px; font-weight: 500; cursor: pointer; font-family: 'Inter', sans-serif; white-space: nowrap; transition: background .15s; }
+    .footer-sub-btn:hover { background: #1648c4; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: rgba(255,255,255,0.3); flex-wrap: wrap; gap: 8px; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .topbar { padding: 8px 20px; }
+      .topbar-left { gap: 14px; }
+      .navbar { padding: 14px 20px; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .hero { grid-template-columns: 1fr; gap: 32px; padding: 56px 20px; }
+      .hero-right { display: none; }
+      .hero-h1 { font-size: 36px; }
+      .section { padding: 56px 20px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; gap: 40px; }
+      .booking-wrap { grid-template-columns: 1fr; gap: 32px; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .footer { padding: 48px 20px 24px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .hero-stats { flex-direction: column; gap: 16px; border-top: none; padding-top: 16px; }
+      .hero-stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 16px; }
+      .hero-stat:last-child { border-bottom: none; }
+      .why-metrics { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero-btns { flex-direction: column; }
+      .btn-primary, .btn-outline { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <span class="mobile-menu-close" onclick="closeMobile()">✕</span>
+  <a href="#services" onclick="closeMobile()">Leistungen</a>
+  <a href="#why" onclick="closeMobile()">Über uns</a>
+  <a href="#booking" onclick="closeMobile()">Kontakt</a>
+  <a href="#testimonials" onclick="closeMobile()">Kundenstimmen</a>
+  <a class="mobile-cta" href="#booking" onclick="closeMobile()">Jetzt anfragen</a>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <a href="tel:+41710000000">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.5a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      +41 71 000 00 00
+    </a>
+    <a href="mailto:info@antonioreho.ch">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      info@antonioreho.ch
+    </a>
+    <a href="#">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Au, St. Gallen
+    </a>
+  </div>
+  <div class="topbar-socials">
+    <div class="social-dot">f</div>
+    <div class="social-dot">in</div>
+    <div class="social-dot">ig</div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">Antonio<span>Reho</span></div>
+  <div class="nav-links">
+    <a href="#" class="active">Home</a>
+    <a href="#services">Leistungen</a>
+    <a href="#why">Über uns</a>
+    <a href="#testimonials">Referenzen</a>
+    <a href="#booking">Kontakt</a>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Jetzt anfragen</button>
+  <div class="hamburger" onclick="openMobile()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-label">Maler &amp; Gipser — Au / St. Gallen</div>
+    <h1 class="hero-h1">Handwerk das<br><em>überzeugt.</em><br>Seit Jahren.</h1>
+    <p class="hero-lead">Malerarbeiten, Gipserarbeiten und Fassadenrenovationen — sauber ausgeführt, termingerecht geliefert, faire Preise. Für Privatkunden, Verwaltungen und Bauherren.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Offerte anfragen</button>
+      <button class="btn-outline" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Unsere Leistungen</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num">20+</div><div class="hero-stat-label">Jahre Erfahrung</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">500+</div><div class="hero-stat-label">Projekte</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">100%</div><div class="hero-stat-label">Kundenzufriedenheit</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hero-card-title">Warum Reho wählen?</div>
+      <div class="hero-card-row">
+        <div class="hero-card-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="hero-card-text">Meisterbetrieb mit langjähriger Erfahrung</div>
+      </div>
+      <div class="hero-card-row">
+        <div class="hero-card-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="hero-card-text">Termingerecht &amp; transparent — keine Überraschungen</div>
+      </div>
+      <div class="hero-card-row">
+        <div class="hero-card-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="hero-card-text">Hochwertige Materialien, umweltschonend</div>
+      </div>
+      <div class="hero-card-row">
+        <div class="hero-card-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="hero-card-text">Regional verankert — Au / Rheintal / St. Gallen</div>
+      </div>
+    </div>
+    <div class="emergency-badge">
+      <div class="pulse"></div>
+      <div>
+        <div style="font-size:13px;font-weight:500">Kostenlose Erstberatung</div>
+        <div style="font-size:11px;opacity:.65;font-weight:300;margin-top:2px">Ruf uns an: +41 71 000 00 00</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="section-header">
+    <div class="section-eyebrow">Was wir anbieten</div>
+    <h2 class="section-title">Unsere Leistungen</h2>
+    <p class="section-sub">Von der Innenwand bis zur Aussenfassade — alles aus einer Hand, sorgfältig und auf höchstem Niveau.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1a56db" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 3a3 3 0 0 1 0 6l-1 1-6-6 1-1a3 3 0 0 1 6 0z"/><path d="M11 10L4 17a2 2 0 0 0 0 3h1a2 2 0 0 0 1.4-.6L13 13"/><line x1="15" y1="9" x2="9" y2="15"/></svg></div>
+      <div class="service-title">Innenmalerarbeiten</div>
+      <div class="service-text">Wände, Decken und Holzoberflächen — professionell vorbereitet, grundiert und farbig gestaltet. Sauber und staubarm, auch im bewohnten Zustand.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1a56db" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+      <div class="service-title">Fassadenarbeiten</div>
+      <div class="service-text">Fassadenanstriche, Risssanierungen, Wärmedämmverbundsysteme — für eine schöne und langlebige Gebäudehülle, die dem Schweizer Wetter standhält.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1a56db" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/><line x1="12" y1="17" x2="12" y2="20"/></svg></div>
+      <div class="service-title">Gipserarbeiten</div>
+      <div class="service-text">Innenputz, Aussenputz, Abriebe und Weissputz — präzise und termingerecht. Im Neubau wie bei der Sanierung, auf allen Untergründen.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1a56db" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div>
+      <div class="service-title">Trockenbau</div>
+      <div class="service-text">Wand- und Deckensysteme in Trockenbauweise. Vorwände, abgehängte Decken und Raumtrennungen — effizient und präzise.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1a56db" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div class="service-title">Wärmedämmung</div>
+      <div class="service-text">Energieeffiziente Fassadendämmung nach aktuellen Normen. Senkung der Heizkosten und bessere Wohnqualität — nachhaltig und zukunftssicher.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1a56db" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></div>
+      <div class="service-title">Renovationen</div>
+      <div class="service-text">Komplette Raum- und Fassadenrenovierungen: Altbelag entfernen, sanieren, neu gestalten. Von der Planung bis zur Übergabe aus einer Hand.</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section section-alt" id="why">
+  <div class="why-grid">
+    <div>
+      <div class="section-eyebrow">Warum wir?</div>
+      <h2 class="section-title" style="text-align:left">Verlässlichkeit,<br>die man sieht</h2>
+      <p class="why-subtitle">Wir arbeiten sorgfältig, kommunizieren klar und halten unsere Versprechen. Das schätzen unsere Kunden — vom ersten Gespräch bis zur Schlüsselübergabe.</p>
+      <div class="why-list">
+        <div class="why-item">
+          <div class="why-check">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg>
+          </div>
+          <div>
+            <div class="why-item-title">Erfahren &amp; qualifiziert</div>
+            <div class="why-item-text">Unser Team bringt jahrelange Fachkompetenz mit — in allen gängigen Techniken und Materialien.</div>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-check">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg>
+          </div>
+          <div>
+            <div class="why-item-title">Termingerecht</div>
+            <div class="why-item-text">Wir planen genau und arbeiten effizient — Ihr Projekt wird im vereinbarten Zeitrahmen abgeschlossen.</div>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-check">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg>
+          </div>
+          <div>
+            <div class="why-item-title">Transparente Preise</div>
+            <div class="why-item-text">Klare Offerten ohne versteckte Kosten. Wir besprechen alles im Voraus — keine Überraschungen auf der Schlussrechnung.</div>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-check">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg>
+          </div>
+          <div>
+            <div class="why-item-title">Umweltbewusst</div>
+            <div class="why-item-text">Wir verwenden wo möglich lösungsmittelarme Farben und entsorgen Materialien fachgerecht.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="why-metrics">
+      <div class="why-metric accent">
+        <div class="why-metric-num">20+</div>
+        <div class="why-metric-label">Jahre Betrieb</div>
+      </div>
+      <div class="why-metric">
+        <div class="why-metric-num" style="color:var(--navy)">500+</div>
+        <div class="why-metric-label">abgeschlossene Projekte</div>
+      </div>
+      <div class="why-metric">
+        <div class="why-metric-num" style="color:var(--navy)">98%</div>
+        <div class="why-metric-label">Weiterempfehlungsrate</div>
+      </div>
+      <div class="why-metric accent">
+        <div class="why-metric-num">5.0</div>
+        <div class="why-metric-label">Google Bewertung</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="section" id="booking">
+  <div class="section-header">
+    <div class="section-eyebrow">Kontakt &amp; Buchung</div>
+    <h2 class="section-title">Kostenlos anfragen</h2>
+    <p class="section-sub">Schreib uns kurz, was du brauchst — wir melden uns innert 24 Stunden mit einer unverbindlichen Einschätzung.</p>
+  </div>
+  <div class="booking-wrap">
+    <div>
+      <h3 class="booking-info-title">Direkt &amp; unkompliziert</h3>
+      <p class="booking-info-text">Kein langer Prozess — schildere uns kurz dein Anliegen, und wir kommen vorbei für eine kostenlose Besichtigung. Für Privatkunden, Verwaltungen und Bauherren.</p>
+      <div class="contact-row">
+        <div class="contact-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a56db" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.5a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div>
+          <div class="contact-label">Telefon</div>
+          <div class="contact-value">+41 71 000 00 00</div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a56db" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div>
+          <div class="contact-label">E-Mail</div>
+          <div class="contact-value">info@antonioreho.ch</div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a56db" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <div class="contact-label">Standort</div>
+          <div class="contact-value">Au, Kanton St. Gallen</div>
+        </div>
+      </div>
+    </div>
+    <div class="form-card">
+      <div class="form-title">Offerte anfragen</div>
+      <div class="form-row">
+        <div>
+          <label class="form-label">Vorname</label>
+          <input type="text" class="form-input" placeholder="Max">
+        </div>
+        <div>
+          <label class="form-label">Nachname</label>
+          <input type="text" class="form-input" placeholder="Muster">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">E-Mail</label>
+        <input type="email" class="form-input" placeholder="max@beispiel.ch">
+      </div>
+      <div class="form-row">
+        <div>
+          <label class="form-label">Telefon</label>
+          <input type="tel" class="form-input" placeholder="+41 79 ...">
+        </div>
+        <div>
+          <label class="form-label">Leistung</label>
+          <select class="form-select">
+            <option>Malerarbeiten Innen</option>
+            <option>Fassadenarbeiten</option>
+            <option>Gipserarbeiten</option>
+            <option>Trockenbau</option>
+            <option>Wärmedämmung</option>
+            <option>Renovation</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Nachricht</label>
+        <textarea class="form-textarea" placeholder="Beschreibe kurz das Projekt — Grösse, Zustand, gewünschter Termin..."></textarea>
+      </div>
+      <button class="form-submit" onclick="handleSubmit(this)">Anfrage absenden</button>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section section-alt" id="testimonials">
+  <div class="section-header">
+    <div class="section-eyebrow">Kundenstimmen</div>
+    <h2 class="section-title">Was Kunden sagen</h2>
+    <p class="section-sub">Echte Rückmeldungen von Privatkunden, Verwaltungen und Bauherren aus der Region.</p>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars"><svg width="88" height="16" viewBox="0 0 88 16" fill="#f59e0b" xmlns="http://www.w3.org/2000/svg"><path d="M8 1l1.8 3.6L14 5.3l-3 2.9.7 4.1L8 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7z"/><path d="M26 1l1.8 3.6L32 5.3l-3 2.9.7 4.1L26 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7z"/><path d="M44 1l1.8 3.6L50 5.3l-3 2.9.7 4.1L44 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7z"/><path d="M62 1l1.8 3.6L68 5.3l-3 2.9.7 4.1L62 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7z"/><path d="M80 1l1.8 3.6L86 5.3l-3 2.9.7 4.1L80 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7z"/></svg></div>
+      <p class="testi-text">Absolut top Arbeit. Die Wände sehen aus wie neu — saubere Ausführung, kein Staub, und fertig genau am abgemachten Tag. Sehr empfehlenswert!</p>
+      <div class="testi-author">
+        <div class="testi-avatar">SM</div>
+        <div>
+          <div class="testi-name">Stefan M.</div>
+          <div class="testi-role">Privathaushalt, Au</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars"><svg width="88" height="16" viewBox="0 0 88 16" fill="#f59e0b" xmlns="http://www.w3.org/2000/svg"><path d="M8 1l1.8 3.6L14 5.3l-3 2.9.7 4.1L8 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7z"/><path d="M26 1l1.8 3.6L32 5.3l-3 2.9.7 4.1L26 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7z"/><path d="M44 1l1.8 3.6L50 5.3l-3 2.9.7 4.1L44 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7z"/><path d="M62 1l1.8 3.6L68 5.3l-3 2.9.7 4.1L62 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7z"/><path d="M80 1l1.8 3.6L86 5.3l-3 2.9.7 4.1L80 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7z"/></svg></div>
+      <p class="testi-text">Wir haben mehrere Mietobjekte und Reho ist seit Jahren unser verlässlicher Partner. Termingenau, faire Preise, und die Mieter sind immer zufrieden.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">KL</div>
+        <div>
+          <div class="testi-name">Katrin L.</div>
+          <div class="testi-role">Immobilienverwaltung, Rheintal</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars"><svg width="88" height="16" viewBox="0 0 88 16" fill="#f59e0b" xmlns="http://www.w3.org/2000/svg"><path d="M8 1l1.8 3.6L14 5.3l-3 2.9.7 4.1L8 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7z"/><path d="M26 1l1.8 3.6L32 5.3l-3 2.9.7 4.1L26 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7z"/><path d="M44 1l1.8 3.6L50 5.3l-3 2.9.7 4.1L44 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7z"/><path d="M62 1l1.8 3.6L68 5.3l-3 2.9.7 4.1L62 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7z"/><path d="M80 1l1.8 3.6L86 5.3l-3 2.9.7 4.1L80 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7z"/></svg></div>
+      <p class="testi-text">Die Fassade war in einem schlechten Zustand. Nach der Sanierung sieht das Haus aus wie neu — und die Heizkosten sind merklich gesunken. Danke!</p>
+      <div class="testi-author">
+        <div class="testi-avatar">MR</div>
+        <div>
+          <div class="testi-name">Marco R.</div>
+          <div class="testi-role">Bauherr, Berneck</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Antonio<span>Reho</span></div>
+      <p class="footer-desc">Ihr Partner für Malerarbeiten, Gipserarbeiten und Fassadenrenovationen in der Region Au / Rheintal / St. Gallen. Qualität, die man sieht.</p>
+      <div style="display:flex;gap:8px">
+        <div class="social-dot">f</div>
+        <div class="social-dot">in</div>
+        <div class="social-dot">ig</div>
+      </div>
+    </div>
+    <div>
+      <div class="footer-h">Navigation</div>
+      <a class="footer-link" href="#">Home</a>
+      <a class="footer-link" href="#services">Leistungen</a>
+      <a class="footer-link" href="#why">Über uns</a>
+      <a class="footer-link" href="#testimonials">Referenzen</a>
+      <a class="footer-link" href="#booking">Kontakt</a>
+    </div>
+    <div>
+      <div class="footer-h">Kontakt</div>
+      <div class="footer-contact-row">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.5a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        +41 71 000 00 00
+      </div>
+      <div class="footer-contact-row">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        info@antonioreho.ch
+      </div>
+      <div class="footer-contact-row">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Au, Kanton St. Gallen
+      </div>
+      <div class="footer-contact-row" style="font-size:12px;opacity:.35;margin-top:6px">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Mo–Fr: 07:00–18:00 Uhr
+      </div>
+    </div>
+    <div>
+      <div class="footer-h">Newsletter</div>
+      <p style="font-size:13px;font-weight:300;color:rgba(255,255,255,0.45);margin-bottom:14px;line-height:1.6">Tipps rund ums Haus und neue Referenzprojekte — direkt ins Postfach.</p>
+      <div class="footer-subscribe">
+        <input class="footer-sub-input" type="email" placeholder="deine@email.ch">
+        <button class="footer-sub-btn">Senden</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Antonio Reho Maler &amp; Gipser GmbH — Au, St. Gallen</span>
+    <span>Datenschutz · Impressum · AGB</span>
+  </div>
+</footer>
+
+<script>
+  function openMobile() { document.getElementById('mobileMenu').classList.add('open'); document.body.style.overflow='hidden'; }
+  function closeMobile() { document.getElementById('mobileMenu').classList.remove('open'); document.body.style.overflow=''; }
+  function handleSubmit(btn) {
+    btn.textContent = 'Wird gesendet...';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = 'Anfrage gesendet!';
+      btn.style.background = '#16a34a';
+    }, 1200);
+  }
+</script>
+</body>
+</html>
